@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RLDL Sales Intelligence System v2.0</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="hbrand">
+    <div class="hlogo">R</div>
+    <div>
+      <div class="htitle">RLDL Sales Intelligence System <span class="version-badge">v2.0</span></div>
+      <div class="hsub">Rupayan Land Development Limited &nbsp;·&nbsp; <span id="live-date"></span> &nbsp;·&nbsp; <span id="live-week"></span></div>
+    </div>
+  </div>
+  <div class="hmeta no-print">
+    <span class="mbadge g" id="hdr-agents">👥 ২৭ জন</span>
+    <span class="mbadge a" id="hdr-compliance">📊 —</span>
+    <span class="mbadge r" id="hdr-zero">⚠ —</span>
+    <button class="hbtn outline" onclick="App.printWeekly()">🖨 সাপ্তাহিক</button>
+    <button class="hbtn outline" onclick="App.printMonthly()">📄 মাসিক রিপোর্ট</button>
+    <button class="hbtn" onclick="showModule('settings')">⚙ সেটিংস</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="main-nav no-print">
+  <button class="nav-btn active" onclick="showModule('dashboard')" data-mod="dashboard">📊 ড্যাশবোর্ড</button>
+  <button class="nav-btn" onclick="showModule('weekly')" data-mod="weekly">📋 সাপ্তাহিক পারফর্মেন্স</button>
+  <button class="nav-btn" onclick="showModule('leads')" data-mod="leads">🎯 লিড ট্র্যাকার</button>
+  <button class="nav-btn" onclick="showModule('sales')" data-mod="sales">💰 সেল রেকর্ড</button>
+  <button class="nav-btn" onclick="showModule('cost')" data-mod="cost">💵 মার্কেটিং কস্ট</button>
+  <button class="nav-btn" onclick="showModule('consequence')" data-mod="consequence">🃏 Card সিস্টেম</button>
+  <button class="nav-btn" onclick="showModule('incentive')" data-mod="incentive">🏆 ইনসেন্টিভ</button>
+  <button class="nav-btn" onclick="showModule('agents')" data-mod="agents">👥 এজেন্ট</button>
+  <button class="nav-btn" onclick="showModule('whatsapp')" data-mod="whatsapp">💬 WhatsApp</button>
+  <button class="nav-btn" onclick="showModule('upload')" data-mod="upload">📂 ডেটা</button>
+</nav>
+
+<div class="wrap" id="app-wrap">
+  <!-- Modules injected by JS -->
+</div>
+
+<div class="footer no-print">
+  RLDL Sales Intelligence System v2.0 &nbsp;·&nbsp; Rupayan Land Development Limited &nbsp;·&nbsp; Head of Marketing
+  &nbsp;·&nbsp; <a href="https://github.com" target="_blank" style="color:var(--ink-light)">GitHub Pages</a>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/modules/dashboard.js"></script>
+<script src="assets/modules/all-modules.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
